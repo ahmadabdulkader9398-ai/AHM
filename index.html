@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Ahmad B2" />
+<title>Ahmad Deutsch B2 — Beruflich Heft</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #121c30;
+    --panel-2: #182540;
+    --panel-3: #0f182a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.18);
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+    --accent-3: #f59e0b;
+    --accent-4: #a78bfa;
+    --danger: #f87171;
+    --radius: 15px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  body.light {
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --panel-2: #eef3f9;
+    --panel-3: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.14);
+    --accent: #0284c7;
+    --accent-2: #16a34a;
+    --accent-3: #d97706;
+    --accent-4: #7c3aed;
+    --danger: #dc2626;
+    --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 14px 64px;
+  }
+
+  body.expanded-view .app {
+    max-width: 100%;
+    padding: 12px 20px 64px;
+  }
+
+  .utility-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-weight: 700;
+  }
+
+  .brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .top-actions, .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-tabs {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: #06101d;
+    border-color: transparent;
+    font-weight: 700;
+  }
+
+  button.success {
+    background: var(--accent-2);
+    color: #05160b;
+    border-color: transparent;
+    font-weight: 700;
+  }
+
+  button.warn {
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--accent-3);
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+
+  button.print-btn {
+    background: rgba(167, 139, 250, 0.16);
+    color: var(--accent-4);
+    border-color: rgba(167, 139, 250, 0.35);
+  }
+
+  button.danger {
+    background: rgba(248, 113, 113, 0.14);
+    color: var(--danger);
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  button.active-tab {
+    background: var(--accent);
+    color: #06101d;
+    border-color: transparent;
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .panel-header h2, .panel-header h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .add-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  input[type="text"], input[type="search"], select, textarea {
+    width: 100%;
+    background: var(--panel-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 0.93rem;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .ltr {
+    direction: ltr;
+    text-align: left;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 11px;
+    text-align: right;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--panel-2);
+    color: var(--accent);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  tr:nth-child(even) td {
+    background: rgba(148, 163, 184, 0.03);
+  }
+
+  .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .row-actions button {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .result-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-top: 10px;
+  }
+
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .chip {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    direction: ltr;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .tense-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .tense-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px;
+  }
+
+  .tense-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tense-de {
+    font-weight: 800;
+    color: var(--accent);
+    direction: ltr;
+    font-size: 0.96rem;
+  }
+
+  .tense-ar {
+    font-size: 0.85rem;
+    color: var(--accent-3);
+    font-weight: 700;
+  }
+
+  .conj-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.88rem;
+    padding: 3px 0;
+    direction: ltr;
+  }
+
+  .conj-pron {
+    color: var(--muted);
+    min-width: 76px;
+  }
+
+  .conj-form {
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .tense-example {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.83rem;
+  }
+
+  .tense-ex-de {
+    direction: ltr;
+    text-align: left;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tense-ex-ar {
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .detected-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(34, 197, 94, 0.16);
+    color: var(--accent-2);
+    margin-bottom: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent-2);
+    color: #05160b;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 2000;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    body, body.light {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .utility-bar, .topbar, .nav-tabs, .add-form-grid, .no-print, .toast {
+      display: none !important;
+    }
+    .app {
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+    .panel {
+      background: #ffffff !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .print-target:not(.printing-active) {
+      display: none !important;
+    }
+    .printing-active {
+      display: block !important;
+    }
+    th {
+      background: #f1f5f9 !important;
+      color: #000000 !important;
+    }
+    th, td {
+      border: 1px solid #475569 !important;
+      color: #000000 !important;
+    }
+    .ltr {
+      direction: ltr;
+      text-align: left;
+    }
+  }
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='%23182540' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='64' y='74' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3EB2%3C/text%3E%3Ctext x='64' y='101' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='%2322c55e' text-anchor='middle'%3EAHMAD%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='%23182540' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='64' y='74' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3EB2%3C/text%3E%3Ctext x='64' y='101' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='%2322c55e' text-anchor='middle'%3EAHMAD%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="app">
+  <div class="utility-bar">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+      <button class="primary" id="btnFullscreen" onclick="toggleAppFullscreen()">تكبير البرنامج لملء الشاشة</button>
+      <button onclick="toggleWideMode()">توسيع العرض</button>
+      <button onclick="zoomApp(-0.1)">تصغير الخط (-)</button>
+      <button onclick="zoomApp(0.1)">تكبير الخط (+)</button>
+      <button onclick="resetZoom()">100%</button>
+    </div>
+    <div style="font-size:0.84rem; color:var(--muted);">
+      دفتر B2 Beruflich • يمكنك أيضاً الضغط على <strong>F11</strong> للعرض الكامل
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>
+        <span>دفتر أحمد للألمانية</span>
+        <span class="badge">B2 Beruflich</span>
+      </h1>
+      <p>دفتر منظم بجداول للجمل والكلمات والأفعال مع مترجم ذكي، مصرّف لجميع الأزمنة وأمثلتها، وطباعة مباشرة لكل قسم</p>
+    </div>
+    <div class="top-actions">
+      <button onclick="exportData()">تصدير JSON</button>
+      <button onclick="document.getElementById('importFile').click()">استيراد</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+      <button onclick="toggleTheme()">الوضع: <span id="themeLabel">داكن</span></button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="active-tab" data-view="sentences" onclick="switchView('sentences', this)">الجمل (Sätze)</button>
+    <button data-view="words" onclick="switchView('words', this)">الكلمات (Wörter)</button>
+    <button data-view="verbs" onclick="switchView('verbs', this)">الأفعال (Verben)</button>
+    <button data-view="conjugator" onclick="switchView('conjugator', this)">مصرّف الأفعال لجميع الأزمنة</button>
+    <button data-view="translator" onclick="switchView('translator', this)">المترجم والحفظ الفوري</button>
+    <button data-view="notes" onclick="switchView('notes', this)">ملاحظات B2</button>
+  </nav>
+
+  <!-- 1. SENTENCES TABLE -->
+  <section id="view-sentences" class="view active print-target">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>دفتر الجمل والعبارات (Sätze — B2 Beruflich)</h2>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="search" id="searchSentences" placeholder="بحث في الجمل..." style="max-width:220px;" oninput="renderSentencesTable()" />
+          <button class="print-btn" onclick="printSection('view-sentences')">طباعة قسم الجمل</button>
+        </div>
+      </div>
+
+      <div class="add-form-grid">
+        <input type="text" id="newSentDe" class="ltr" placeholder="الجملة بالألمانية (Deutsch)" />
+        <input type="text" id="newSentAr" placeholder="الترجمة بالعربية" />
+        <input type="text" id="newSentCtx" placeholder="ملاحظة / سياق (مثل: رسمي / عمل)" />
+        <button class="success" onclick="addSentenceRow()">+ إضافة جملة للجدول</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th>الجملة بالألمانية (Deutsch)</th>
+              <th>الترجمة بالعربية</th>
+              <th>السياق / ملاحظة</th>
+              <th class="no-print" style="width:130px;">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="sentencesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WORDS TABLE (MULTI-COLUMN) -->
+  <section id="view-words" class="view print-target">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>دفتر الكلمات والمصطلحات (Wörter — عدة أعمدة)</h2>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="search" id="searchWords" placeholder="بحث في الكلمات..." style="max-width:220px;" oninput="renderWordsTable()" />
+          <button class="print-btn" onclick="printSection('view-words')">طباعة قسم الكلمات</button>
+        </div>
+      </div>
+
+      <div class="add-form-grid">
+        <input type="text" id="newWordDe" class="ltr" placeholder="الكلمة بالألمانية (مثال: die Erfahrung)" />
+        <input type="text" id="newWordPlural" class="ltr" placeholder="الجمع / الأداة (مثال: -en / Maskulin)" />
+        <input type="text" id="newWordAr" placeholder="المعنى بالعربية" />
+        <input type="text" id="newWordEx" class="ltr" placeholder="مثال قصير بالألمانية" />
+        <button class="success" onclick="addWordRow()">+ إضافة كلمة للجدول</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th>الكلمة (Deutsch)</th>
+              <th>الجمع / النوع</th>
+              <th>المعنى بالعربية</th>
+              <th>مثال توضيحي</th>
+              <th class="no-print" style="width:130px;">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="wordsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VERBS TABLE (MULTI-COLUMN) -->
+  <section id="view-verbs" class="view print-target">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>دفتر الأفعال (Verben — عدة أعمدة)</h2>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="search" id="searchVerbs" placeholder="بحث في الأفعال..." style="max-width:220px;" oninput="renderVerbsTable()" />
+          <button class="print-btn" onclick="printSection('view-verbs')">طباعة قسم الأفعال</button>
+        </div>
+      </div>
+
+      <div class="add-form-grid">
+        <input type="text" id="newVerbInf" class="ltr" placeholder="الفعل في المصدر (مثال: beantragen)" />
+        <input type="text" id="newVerbPrep" class="ltr" placeholder="حرف الجر / الحالة (مثال: auf + Akk.)" />
+        <input type="text" id="newVerbAr" placeholder="المعنى بالعربية" />
+        <button class="success" onclick="addVerbRow()">+ إضافة فعل للجدول</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th>الفعل (Infinitiv)</th>
+              <th>حرف الجر / الحالة</th>
+              <th>المعنى بالعربية</th>
+              <th class="no-print" style="width:165px;">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="verbsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONJUGATOR -->
+  <section id="view-conjugator" class="view">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>مصرّف الأفعال لجميع الأزمنة مع ذكر الزمن وترجمته وأمثلة</h2>
+        <button class="success" onclick="saveConjugatedVerbToTable()">إضافة الفعل لجدول الأفعال</button>
+      </div>
+      <p style="margin-top:0; color:var(--muted); font-size:0.9rem;">
+        اكتب أي فعل ألماني (مثل <strong>beantragen</strong>، <strong>vereinbaren</strong>، <strong>durchführen</strong>، <strong>gehen</strong>، <strong>haben</strong>، <strong>sein</strong>) لعرض تصريفه في جميع الأزمنة مع اسم الزمن بالألمانية وترجمته بالعربية ومثال لكل زمن.
+      </p>
+
+      <div style="display:grid; grid-template-columns: 1fr auto; gap:10px;">
+        <input type="text" id="verbInput" class="ltr" placeholder="اكتب الفعل هنا... مثال: beantragen" oninput="handleVerbInput()" />
+        <button class="primary" onclick="conjugateVerb(document.getElementById('verbInput').value)">تصريف</button>
+      </div>
+
+      <div class="suggestions" id="verbSuggestions"></div>
+
+      <div class="result-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong class="ltr" id="conjInfinitive" style="font-size:1.15rem; color:var(--accent);">beantragen</strong>
+            <span id="conjMeaning" style="margin-right:10px; font-weight:700;">يتقدّم بطلب رسمي / يطلب</span>
+          </div>
+          <span class="badge" id="conjAuxInfo">فعل نظامي • المساعد: haben</span>
+        </div>
+      </div>
+
+      <div class="tense-grid" id="tensesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. TRANSLATOR -->
+  <section id="view-translator" class="view">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>المترجم والحفظ الفوري في الجداول الثلاثة</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:5px; font-weight:700;">اتجاه الترجمة</label>
+            <select id="transDir">
+              <option value="ar|de">العربية ← الألمانية (AR → DE)</option>
+              <option value="de|ar">الألمانية ← العربية (DE → AR)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:5px; font-weight:700;">النص المراد ترجمته</label>
+            <textarea id="transSource" placeholder="اكتب كلمة، فعلاً، أو جملة..."></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="primary" onclick="translateText()">ترجمة</button>
+            <button onclick="speakText(document.getElementById('transSource').value, 'de-DE')">نطق (DE)</button>
+            <button onclick="document.getElementById('transSource').value=''; document.getElementById('transTarget').value='';">مسح</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:5px; font-weight:700;">الترجمة الناتجة</label>
+            <textarea id="transTarget" placeholder="ستظهر الترجمة هنا..."></textarea>
+          </div>
+          <div class="result-box" style="margin-top:0;">
+            <div class="detected-badge" id="detectedTypeBadge">القسم المقترح تلقائياً: الجمل (Sätze)</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <button class="success" onclick="saveTranslationSmart()">حفظ فوري في القسم المقترح</button>
+              <button class="warn" onclick="sendTranslationToConjugator()">فتح في مصرّف الأفعال</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="manualTargetSection" style="max-width:230px;">
+                <option value="sentences">جدول الجمل (Sätze)</option>
+                <option value="words">جدول الكلمات (Wörter)</option>
+                <option value="verbs">جدول الأفعال (Verben)</option>
+              </select>
+              <button onclick="saveTranslationToChosenSection()">حفظ في القسم المختار</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. NOTES -->
+  <section id="view-notes" class="view print-target">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>ملاحظات B2 Beruflich</h2>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button class="print-btn" onclick="printSection('view-notes')">طباعة الملاحظات</button>
+          <button class="success" onclick="saveNotes()">حفظ الملاحظات</button>
+        </div>
+      </div>
+      <textarea id="notesArea" style="min-height:220px;" placeholder="اكتب ملاحظاتك المهنية أو قواعد B2 هنا..."></textarea>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "ahmad_b2_heft_v1";
+
+const DEFAULT_DATA = {
+  sentences: [
+    { id: 1, de: "Könnten Sie mir bitte weitere Informationen dazu schicken?", ar: "هل يمكنكم فضلاً إرسال معلومات إضافية حول ذلك؟", ctx: "رسمي / إيميل" },
+    { id: 2, de: "Ich möchte einen Termin für ein Gespräch vereinbaren.", ar: "أود ترتيب موعد لإجراء مقابلة أو حديث.", ctx: "مواعيد وعمل" },
+    { id: 3, de: "Ich freue mich auf eine positive Rückmeldung.", ar: "أتطلع إلى رد إيجابي منكم.", ctx: "خاتمة رسمية" }
+  ],
+  words: [
+    { id: 101, de: "die Voraussetzung", plural: "-en (Feminin)", ar: "الشرط المسبق / المتطلب", ex: "Eine gute Ausbildung ist eine wichtige Voraussetzung." },
+    { id: 102, de: "zuverlässig", plural: "Adjektiv", ar: "موثوق / يعتمد عليه", ex: "Er arbeitet sehr zuverlässig." },
+    { id: 103, de: "die Erfahrung", plural: "-en (Feminin)", ar: "الخبرة العملية", ex: "Ich habe Erfahrung im IT-Bereich." }
+  ],
+  verbs: [
+    { id: 201, inf: "beantragen", prep: "+ Akk.", ar: "يتقدّم بطلب رسمي / يطلب" },
+    { id: 202, inf: "vereinbaren", prep: "+ Akk.", ar: "يتفق على / يرتّب موعداً" },
+    { id: 203, inf: "teilnehmen", prep: "an + Dat.", ar: "يشارك في (اجتماع / دورة)" }
+  ],
+  notes: "",
+  theme: "dark"
+};
+
+const VERB_DB = {
+  beantragen: {
+    meaning: "يتقدّم بطلب رسمي / يطلب",
+    aux: "haben",
+    type: "نظامي (schwach)",
+    praesens: ["beantrage", "beantragst", "beantragt", "beantragen", "beantragt", "beantragen"],
+    praeteritum: ["beantragte", "beantragtest", "beantragte", "beantragten", "beantragtet", "beantragten"],
+    perfekt: ["habe beantragt", "hast beantragt", "hat beantragt", "haben beantragt", "habt beantragt", "haben beantragt"],
+    plusquamperfekt: ["hatte beantragt", "hattest beantragt", "hatte beantragt", "hatten beantragt", "hattet beantragt", "hatten beantragt"],
+    futur1: ["werde beantragen", "wirst beantragen", "wird beantragen", "werden beantragen", "werdet beantragen", "werden beantragen"],
+    futur2: ["werde beantragt haben", "wirst beantragt haben", "wird beantragt haben", "werden beantragt haben", "werdet beantragt haben", "werden beantragt haben"],
+    konjunktiv2: ["würde beantragen", "würdest beantragen", "würde beantragen", "würden beantragen", "würdet beantragen", "würden beantragen"],
+    imperativ: ["beantrage!", "beantragt!", "beantragen Sie!"],
+    examples: {
+      praesens: ["Ich beantrage heute die Unterlagen.", "أطلب المستندات اليوم."],
+      praeteritum: ["Gestern beantragte er den Termin.", "بالأمس طلب الموعد."],
+      perfekt: ["Ich habe den Antrag gestellt.", "لقد قدمت الطلب."],
+      plusquamperfekt: ["Bevor er kam, hatte ich es beantragt.", "قبل مجيئه كنت قد طلبته."],
+      futur1: ["Morgen werde ich es beantragen.", "غداً سأقوم بطلبه."],
+      futur2: ["Bis Freitag werde ich es beantragt haben.", "بحلول الجمعة سأكون قد طلبته."],
+      konjunktiv2: ["Ich würde das gerne beantragen.", "أود لو أطلب ذلك."],
+      imperativ: ["Beantragen Sie das bitte rechtzeitig!", "يرجى طلب ذلك في الوقت المناسب!"]
+    }
+  },
+  vereinbaren: {
+    meaning: "يتفق على / يرتّب موعداً",
+    aux: "haben",
+    type: "نظامي (schwach)",
+    praesens: ["vereinbare", "vereinbarst", "vereinbart", "vereinbaren", "vereinbart", "vereinbaren"],
+    praeteritum: ["vereinbarte", "vereinbartest", "vereinbarte", "vereinbarten", "vereinbartet", "vereinbarten"],
+    perfekt: ["habe vereinbart", "hast vereinbart", "hat vereinbart", "haben vereinbart", "habt vereinbart", "haben vereinbart"],
+    plusquamperfekt: ["hatte vereinbart", "hattest vereinbart", "hatte vereinbart", "hatten vereinbart", "hattet vereinbart", "hatten vereinbart"],
+    futur1: ["werde vereinbaren", "wirst vereinbaren", "wird vereinbaren", "werden vereinbaren", "werdet vereinbaren", "werden vereinbaren"],
+    futur2: ["werde vereinbart haben", "wirst vereinbart haben", "wird vereinbart haben", "werden vereinbart haben", "werdet vereinbart haben", "werden vereinbart haben"],
+    konjunktiv2: ["würde vereinbaren", "würdest vereinbaren", "würde vereinbaren", "würden vereinbaren", "würdet vereinbaren", "würden vereinbaren"],
+    imperativ: ["vereinbare!", "vereinbart!", "vereinbaren Sie!"],
+    examples: {
+      praesens: ["Wir vereinbaren jetzt einen Termin.", "نرتّب الآن موعداً."],
+      praeteritum: ["Sie vereinbarten ein Gespräch.", "اتفقوا على حديث."],
+      perfekt: ["Ich habe einen Termin vereinbart.", "لقد رتّبت موعداً."],
+      plusquamperfekt: ["Vorher hatte ich angerufen und vereinbart.", "من قبل كنت قد اتصلت ورتّبت."],
+      futur1: ["Wir werden nächste Woche vereinbaren.", "سنرتّب الأسبوع القادم."],
+      futur2: ["Bis morgen werden wir es vereinbart haben.", "حتى الغد سنكون قد رتّبناه."],
+      konjunktiv2: ["Wann würden Sie einen Termin vereinbaren?", "متى ترتّبون موعداً؟"],
+      imperativ: ["Vereinbaren Sie bitte einen Termin!", "يرجى ترتيب موعد!"]
+    }
+  },
+  durchführen: {
+    meaning: "ينفّذ / يُجري",
+    aux: "haben",
+    type: "منفصل ونظامي (trennbar)",
+    praesens: ["führe ... durch", "führst ... durch", "führt ... durch", "führen ... durch", "führt ... durch", "führen ... durch"],
+    praeteritum: ["führte ... durch", "führtest ... durch", "führte ... durch", "führten ... durch", "führtet ... durch", "führten ... durch"],
+    perfekt: ["habe durchgeführt", "hast durchgeführt", "hat durchgeführt", "haben durchgeführt", "habt durchgeführt", "haben durchgeführt"],
+    plusquamperfekt: ["hatte durchgeführt", "hattest durchgeführt", "hatte durchgeführt", "hatten durchgeführt", "hattet durchgeführt", "hatten durchgeführt"],
+    futur1: ["werde durchführen", "wirst durchführen", "wird durchführen", "werden durchführen", "werdet durchführen", "werden durchführen"],
+    futur2: ["werde durchgeführt haben", "wirst durchgeführt haben", "wird durchgeführt haben", "werden durchgeführt haben", "werdet durchgeführt haben", "werden durchgeführt haben"],
+    konjunktiv2: ["würde durchführen", "würdest durchführen", "würde durchführen", "würden durchführen", "würdet durchführen", "würden durchführen"],
+    imperativ: ["führe ... durch!", "führt ... durch!", "führen Sie ... durch!"],
+    examples: {
+      praesens: ["Ich führe den Test heute durch.", "أجري الاختبار اليوم."],
+      praeteritum: ["Er führte die Aufgabe pünktlich durch.", "نفّذ المهمة في الموعد."],
+      perfekt: ["Wir haben das Projekt durchgeführt.", "لقد نفّذنا المشروع."],
+      plusquamperfekt: ["Zuvor hatte sie den Check durchgeführt.", "من قبل كانت قد أجرت الفحص."],
+      futur1: ["Wir werden es morgen durchführen.", "سننفّذه غداً."],
+      futur2: ["Bis Abend werden wir es durchgeführt haben.", "حتى المساء سنكون قد نفّذناه."],
+      konjunktiv2: ["Ich würde das sofort durchführen.", "كنت سأنفّذ ذلك فوراً."],
+      imperativ: ["Führen Sie das bitte sorgfältig durch!", "يرجى تنفيذ ذلك بدقة!"]
+    }
+  },
+  gehen: {
+    meaning: "يذهب / يسير",
+    aux: "sein",
+    type: "قوي / غير نظامي (stark)",
+    praesens: ["gehe", "gehst", "geht", "gehen", "geht", "gehen"],
+    praeteritum: ["ging", "gingst", "ging", "gingen", "gingt", "gingen"],
+    perfekt: ["bin gegangen", "bist gegangen", "ist gegangen", "sind gegangen", "seid gegangen", "sind gegangen"],
+    plusquamperfekt: ["war gegangen", "warst gegangen", "war gegangen", "waren gegangen", "wart gegangen", "waren gegangen"],
+    futur1: ["werde gehen", "wirst gehen", "wird gehen", "werden gehen", "werdet gehen", "werden gehen"],
+    futur2: ["werde gegangen sein", "wirst gegangen sein", "wird gegangen sein", "werden gegangen sein", "werdet gegangen sein", "werden gegangen sein"],
+    konjunktiv2: ["ginge", "gingest", "ginge", "gingen", "ginget", "gingen"],
+    imperativ: ["geh / gehe!", "geht!", "gehen Sie!"],
+    examples: {
+      praesens: ["Ich gehe jetzt ins Büro.", "أذهب الآن إلى المكتب."],
+      praeteritum: ["Er ging früh nach Hause.", "ذهب مبكراً إلى المنزل."],
+      perfekt: ["Ich bin zu Fuß gegangen.", "لقد ذهبت سيراً على الأقدام."],
+      plusquamperfekt: ["Als ich ankam, war er schon gegangen.", "عندما وصلت كان قد ذهب بالفعل."],
+      futur1: ["Morgen werde ich zum Termin gehen.", "غداً سأذهب إلى الموعد."],
+      futur2: ["Um 10 Uhr wird er schon gegangen sein.", "في الساعة العاشرة سيكون قد ذهب."],
+      konjunktiv2: ["Wenn ich Zeit hätte, ginge ich mit.", "لو كان لدي وقت لذهبت معك."],
+      imperativ: ["Geh bitte pünktlich los!", "انطلق في الموعد المحدد من فضلك!"]
+    }
+  },
+  haben: {
+    meaning: "يملك / لديه",
+    aux: "haben",
+    type: "غير نظامي (unregelmäßig)",
+    praesens: ["habe", "hast", "hat", "haben", "habt", "haben"],
+    praeteritum: ["hatte", "hattest", "hatte", "hatten", "hattet", "hatten"],
+    perfekt: ["habe gehabt", "hast gehabt", "hat gehabt", "haben gehabt", "habt gehabt", "haben gehabt"],
+    plusquamperfekt: ["hatte gehabt", "hattest gehabt", "hatte gehabt", "hatten gehabt", "hattet gehabt", "hatten gehabt"],
+    futur1: ["werde haben", "wirst haben", "wird haben", "werden haben", "werdet haben", "werden haben"],
+    futur2: ["werde gehabt haben", "wirst gehabt haben", "wird gehabt haben", "werden gehabt haben", "werdet gehabt haben", "werden gehabt haben"],
+    konjunktiv2: ["hätte", "hättest", "hätte", "hätten", "hättet", "hätten"],
+    imperativ: ["habe!", "habt!", "haben Sie!"],
+    examples: {
+      praesens: ["Ich habe heute Zeit.", "لدي وقت اليوم."],
+      praeteritum: ["Früher hatte ich weniger Erfahrung.", "سابقاً كانت لدي خبرة أقل."],
+      perfekt: ["Ich habe viel Glück gehabt.", "لقد حالفني حظ كبير."],
+      plusquamperfekt: ["Vorher hatte er keine Fragen gehabt.", "من قبل لم تكن لديه أسئلة."],
+      futur1: ["Morgen werde ich mehr Zeit haben.", "غداً سيكون لدي وقت أكثر."],
+      futur2: ["Bis dahin wird er es gehabt haben.", "حتى ذلك الحين سيكون قد امتلكه."],
+      konjunktiv2: ["Ich hätte gerne mehr Ruhe.", "أتمنى لو كان لدي هدوء أكثر."],
+      imperativ: ["Haben Sie bitte etwas Geduld!", "يرجى التحلي بقليل من الصبر!"]
+    }
+  },
+  sein: {
+    meaning: "يكون",
+    aux: "sein",
+    type: "غير نظامي (unregelmäßig)",
+    praesens: ["bin", "bist", "ist", "sind", "seid", "sind"],
+    praeteritum: ["war", "warst", "war", "waren", "wart", "waren"],
+    perfekt: ["bin gewesen", "bist gewesen", "ist gewesen", "sind gewesen", "seid gewesen", "sind gewesen"],
+    plusquamperfekt: ["war gewesen", "warst gewesen", "war gewesen", "waren gewesen", "wart gewesen", "waren gewesen"],
+    futur1: ["werde sein", "wirst sein", "wird sein", "werden sein", "werdet sein", "werden sein"],
+    futur2: ["werde gewesen sein", "wirst gewesen sein", "wird gewesen sein", "werden gewesen sein", "werdet gewesen sein", "werden gewesen sein"],
+    konjunktiv2: ["wäre", "wärst", "wäre", "wären", "wärt", "wären"],
+    imperativ: ["sei!", "seid!", "seien Sie!"],
+    examples: {
+      praesens: ["Ich bin im Büro.", "أنا في المكتب."],
+      praeteritum: ["Er war gestern krank.", "كان مريضاً بالأمس."],
+      perfekt: ["Ich bin schon dort gewesen.", "لقد كنت هناك من قبل."],
+      plusquamperfekt: ["Vorher war sie noch nicht dort gewesen.", "من قبل لم تكن قد ذهبت إلى هناك."],
+      futur1: ["Ich werde bald fertig sein.", "سأكون قد انتهيت قريباً."],
+      futur2: ["Er wird schon angekommen sein.", "سيكون قد وصل بالفعل."],
+      konjunktiv2: ["Das wäre sehr hilfreich.", "سيكون ذلك مفيداً جداً."],
+      imperativ: ["Sei bitte vorsichtig!", "كن حذراً من فضلك!"]
+    }
+  }
+};
+
+const TENSE_LIST = [
+  { key: "praesens", de: "Präsens", ar: "المضارع" },
+  { key: "praeteritum", de: "Präteritum", ar: "الماضي البسيط" },
+  { key: "perfekt", de: "Perfekt", ar: "الماضي التام" },
+  { key: "plusquamperfekt", de: "Plusquamperfekt", ar: "الماضي الأبعد" },
+  { key: "futur1", de: "Futur I", ar: "المستقبل الأول" },
+  { key: "futur2", de: "Futur II", ar: "المستقبل الثاني" },
+  { key: "konjunktiv2", de: "Konjunktiv II", ar: "صيغة التمني / الأدب" },
+  { key: "imperativ", de: "Imperativ", ar: "صيغة الأمر" }
+];
+
+const PRONOUNS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
+
+let data = loadData();
+let currentVerb = "beantragen";
+let currentZoom = 1;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        sentences: Array.isArray(p.sentences) ? p.sentences : DEFAULT_DATA.sentences,
+        words: Array.isArray(p.words) ? p.words : DEFAULT_DATA.words,
+        verbs: Array.isArray(p.verbs) ? p.verbs : DEFAULT_DATA.verbs,
+        notes: p.notes || "",
+        theme: p.theme || "dark"
+      };
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function applyTheme() {
+  document.body.classList.toggle("light", data.theme === "light");
+  document.getElementById("themeLabel").textContent = data.theme === "light" ? "فاتح" : "داكن";
+}
+
+function toggleTheme() {
+  data.theme = data.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveData();
+}
+
+function switchView(viewId, btn) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + viewId).classList.add("active");
+  document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active-tab"));
+  if (btn) btn.classList.add("active-tab");
+}
+
+function printSection(sectionId) {
+  document.querySelectorAll(".print-target").forEach(el => el.classList.remove("printing-active"));
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.add("printing-active");
+  setTimeout(() => {
+    try {
+      window.print();
+    } catch (e) {
+      showToast("افتح الصفحة في نافذة متصفح مستقلة واضغط Ctrl+P للطباعة");
+    }
+  }, 60);
+}
+
+/* SENTENCES */
+function renderSentencesTable() {
+  const q = (document.getElementById("searchSentences").value || "").trim().toLowerCase();
+  const list = data.sentences.filter(r => !q || `${r.de} ${r.ar} ${r.ctx}`.toLowerCase().includes(q));
+  const tbody = document.getElementById("sentencesTbody");
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد جمل مسجلة بعد.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td class="ltr"><strong>${esc(r.de)}</strong></td>
+      <td>${esc(r.ar)}</td>
+      <td>${esc(r.ctx || "-")}</td>
+      <td class="no-print">
+        <div class="row-actions">
+          <button onclick="speakText(${js(r.de)}, 'de-DE')">نطق</button>
+          <button class="danger" onclick="deleteSentence(${r.id})">حذف</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function addSentenceRow() {
+  const de = document.getElementById("newSentDe").value.trim();
+  const ar = document.getElementById("newSentAr").value.trim();
+  const ctx = document.getElementById("newSentCtx").value.trim();
+  if (!de || !ar) {
+    showToast("أدخل الجملة بالألمانية والترجمة بالعربية");
+    return;
+  }
+  insertAtSecond(data.sentences, { id: Date.now(), de, ar, ctx });
+  saveData();
+  renderSentencesTable();
+  document.getElementById("newSentDe").value = "";
+  document.getElementById("newSentAr").value = "";
+  document.getElementById("newSentCtx").value = "";
+  showToast("تمت إضافة الجملة للجدول");
+}
+
+function deleteSentence(id) {
+  data.sentences = data.sentences.filter(x => x.id !== id);
+  saveData();
+  renderSentencesTable();
+  showToast("تم حذف الجملة");
+}
+
+/* WORDS */
+function renderWordsTable() {
+  const q = (document.getElementById("searchWords").value || "").trim().toLowerCase();
+  const list = data.words.filter(r => !q || `${r.de} ${r.plural} ${r.ar} ${r.ex}`.toLowerCase().includes(q));
+  const tbody = document.getElementById("wordsTbody");
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد كلمات مسجلة بعد.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td class="ltr"><strong>${esc(r.de)}</strong></td>
+      <td class="ltr">${esc(r.plural || "-")}</td>
+      <td>${esc(r.ar)}</td>
+      <td class="ltr">${esc(r.ex || "-")}</td>
+      <td class="no-print">
+        <div class="row-actions">
+          <button onclick="speakText(${js(r.de)}, 'de-DE')">نطق</button>
+          <button class="danger" onclick="deleteWord(${r.id})">حذف</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function addWordRow() {
+  const de = document.getElementById("newWordDe").value.trim();
+  const plural = document.getElementById("newWordPlural").value.trim();
+  const ar = document.getElementById("newWordAr").value.trim();
+  const ex = document.getElementById("newWordEx").value.trim();
+  if (!de || !ar) {
+    showToast("أدخل الكلمة بالألمانية والمعنى بالعربية");
+    return;
+  }
+  insertAtSecond(data.words, { id: Date.now(), de, plural, ar, ex });
+  saveData();
+  renderWordsTable();
+  document.getElementById("newWordDe").value = "";
+  document.getElementById("newWordPlural").value = "";
+  document.getElementById("newWordAr").value = "";
+  document.getElementById("newWordEx").value = "";
+  showToast("تمت إضافة الكلمة للجدول");
+}
+
+function deleteWord(id) {
+  data.words = data.words.filter(x => x.id !== id);
+  saveData();
+  renderWordsTable();
+  showToast("تم حذف الكلمة");
+}
+
+function insertAtSecond(arr, item) {
+  if (!Array.isArray(arr)) return;
+  if (arr.length === 0) {
+    arr.push(item);
+  } else {
+    arr.splice(1, 0, item);
+  }
+}
+
+/* VERBS */
+function renderVerbsTable() {
+  const q = (document.getElementById("searchVerbs").value || "").trim().toLowerCase();
+  const list = data.verbs.filter(r => !q || `${r.inf} ${r.prep} ${r.ar}`.toLowerCase().includes(q));
+  const tbody = document.getElementById("verbsTbody");
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أفعال مسجلة بعد.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td class="ltr"><strong>${esc(r.inf)}</strong></td>
+      <td class="ltr">${esc(r.prep || "-")}</td>
+      <td>${esc(r.ar)}</td>
+      <td class="no-print">
+        <div class="row-actions">
+          <button onclick="openVerbInConjugator(${js(r.inf)})">تصريف</button>
+          <button class="danger" onclick="deleteVerb(${r.id})">حذف</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function addVerbRow() {
+  const inf = document.getElementById("newVerbInf").value.trim();
+  const prep = document.getElementById("newVerbPrep").value.trim();
+  const ar = document.getElementById("newVerbAr").value.trim();
+  if (!inf || !ar) {
+    showToast("أدخل الفعل والمعنى بالعربية");
+    return;
+  }
+  insertAtSecond(data.verbs, { id: Date.now(), inf, prep, ar });
+  saveData();
+  renderVerbsTable();
+  document.getElementById("newVerbInf").value = "";
+  document.getElementById("newVerbPrep").value = "";
+  document.getElementById("newVerbAr").value = "";
+  showToast("تمت إضافة الفعل في المكان الثاني بالجدول");
+}
+
+function deleteVerb(id) {
+  data.verbs = data.verbs.filter(x => x.id !== id);
+  saveData();
+  renderVerbsTable();
+  showToast("تم حذف الفعل");
+}
+
+function openVerbInConjugator(inf) {
+  document.getElementById("verbInput").value = inf;
+  switchView("conjugator", document.querySelector('.nav-tabs button[data-view="conjugator"]'));
+  conjugateVerb(inf);
+}
+
+/* CONJUGATOR */
+function renderVerbSuggestions(filter = "") {
+  const keys = Object.keys(VERB_DB).filter(k => k.includes(filter.toLowerCase()));
+  document.getElementById("verbSuggestions").innerHTML = keys.map(k =>
+    `<button class="chip" onclick="selectVerb('${k}')">${k}</button>`
+  ).join("");
+}
+
+function selectVerb(k) {
+  document.getElementById("verbInput").value = k;
+  conjugateVerb(k);
+}
+
+function handleVerbInput() {
+  const val = document.getElementById("verbInput").value.trim();
+  renderVerbSuggestions(val);
+  if (VERB_DB[val.toLowerCase()]) {
+    conjugateVerb(val.toLowerCase());
+  }
+}
+
+function buildDynamicVerb(rawVerb) {
+  const v = rawVerb.toLowerCase().trim();
+  const prefixes = ["ab", "an", "auf", "aus", "ein", "mit", "vor", "weg", "zurück", "durch", "über", "unter", "um"];
+  let prefix = "";
+  let base = v;
+  for (const p of prefixes) {
+    if (v.startsWith(p) && v.length > p.length + 3) {
+      prefix = p;
+      base = v.slice(p.length);
+      break;
+    }
+  }
+  const root = base.endsWith("en") ? base.slice(0, -2) : (base.endsWith("n") ? base.slice(0, -1) : base);
+  const needsE = /[dt]$/.test(root) || (/[^aeiouäöü][mn]$/.test(root) && !root.endsWith("rm") && !root.endsWith("lm"));
+  const p2s = needsE ? `${root}est` : `${root}st`;
+  const p3s = needsE ? `${root}et` : `${root}t`;
+  const p2p = needsE ? `${root}et` : `${root}t`;
+  const part2 = prefix ? `${prefix}ge${root}${needsE ? "et" : "t"}` : `ge${root}${needsE ? "et" : "t"}`;
+  const pret = `${root}${needsE ? "ete" : "te"}`;
+  const fPres = f => prefix ? `${f.replace(/en$/, "")} ... ${prefix}` : f;
+  const fPret = f => prefix ? `${f} ... ${prefix}` : f;
+
+  return {
+    meaning: "فعل مضاف للتحليل (يرجى مراجعة الشذوذ إن وجد)",
+    aux: "haben",
+    type: prefix ? `تصريف تقديري (بادئة محتملة: ${prefix}-)` : "تصريف تقديري نظامي",
+    praesens: [fPres(root + "e"), fPres(p2s), fPres(p3s), fPres(v), fPres(p2p), fPres(v)],
+    praeteritum: [fPret(pret), fPret(pret + "st"), fPret(pret), fPret(pret + "n"), fPret(pret + "t"), fPret(pret + "n")],
+    perfekt: [`habe ${part2}`, `hast ${part2}`, `hat ${part2}`, `haben ${part2}`, `habt ${part2}`, `haben ${part2}`],
+    plusquamperfekt: [`hatte ${part2}`, `hattest ${part2}`, `hatte ${part2}`, `hatten ${part2}`, `hattet ${part2}`, `hatten ${part2}`],
+    futur1: [`werde ${v}`, `wirst ${v}`, `wird ${v}`, `werden ${v}`, `werdet ${v}`, `werden ${v}`],
+    futur2: [`werde ${part2} haben`, `wirst ${part2} haben`, `wird ${part2} haben`, `werden ${part2} haben`, `werdet ${part2} haben`, `werden ${part2} haben`],
+    konjunktiv2: [`würde ${v}`, `würdest ${v}`, `würde ${v}`, `würden ${v}`, `würdet ${v}`, `würden ${v}`],
+    imperativ: prefix
+      ? [`${root}${needsE ? "e" : ""} ... ${prefix}!`, `${p2p} ... ${prefix}!`, `${v} Sie ... ${prefix}!`]
+      : [`${root}${needsE ? "e" : ""}!`, `${p2p}!`, `${v} Sie!`],
+    examples: {
+      praesens: [`Ich ${fPres(root + "e")} das heute.`, "مثال في زمن المضارع."],
+      praeteritum: [`Ich ${fPret(pret)} das gestern.`, "مثال في الماضي البسيط."],
+      perfekt: [`Ich habe das ${part2}.`, "مثال في الماضي التام."],
+      plusquamperfekt: [`Ich hatte das ${part2}.`, "مثال في الماضي الأبعد."],
+      futur1: [`Ich werde das ${v}.`, "مثال في المستقبل الأول."],
+      futur2: [`Ich werde das ${part2} haben.`, "مثال في المستقبل الثاني."],
+      konjunktiv2: [`Ich würde das gerne ${v}.`, "مثال في صيغة التمني/الأدب."],
+      imperativ: [`${prefix ? `${root}${needsE ? "e" : ""} das ... ${prefix}!` : `${root}${needsE ? "e" : ""} das!`}`, "مثال في صيغة الأمر."]
+    }
+  };
+}
+
+function conjugateVerb(raw) {
+  const clean = (raw || "beantragen").trim();
+  if (!clean) return;
+  currentVerb = clean.toLowerCase();
+  const info = VERB_DB[currentVerb] || buildDynamicVerb(clean);
+
+  document.getElementById("conjInfinitive").textContent = clean;
+  document.getElementById("conjMeaning").textContent = info.meaning;
+  document.getElementById("conjAuxInfo").textContent = `${info.type} • المساعد: ${info.aux}`;
+
+  document.getElementById("tensesGrid").innerHTML = TENSE_LIST.map(t => {
+    const forms = info[t.key] || [];
+    const ex = (info.examples && info.examples[t.key]) || ["", ""];
+    const rowsHtml = t.key === "imperativ"
+      ? ["du", "ihr", "Sie"].map((pr, idx) => `
+          <div class="conj-row">
+            <span class="conj-pron">${pr}</span>
+            <span class="conj-form">${esc(forms[idx] || "")}</span>
+          </div>
+        `).join("")
+      : PRONOUNS.map((pr, idx) => `
+          <div class="conj-row">
+            <span class="conj-pron">${pr}</span>
+            <span class="conj-form">${esc(forms[idx] || "")}</span>
+          </div>
+        `).join("");
+
+    return `
+      <div class="tense-box">
+        <div class="tense-title">
+          <span class="tense-de">${t.de}</span>
+          <span class="tense-ar">${t.ar}</span>
+        </div>
+        ${rowsHtml}
+        <div class="tense-example">
+          <div class="tense-ex-de">${esc(ex[0] || "")}</div>
+          <div class="tense-ex-ar">${esc(ex[1] || "")}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function saveConjugatedVerbToTable() {
+  const clean = (document.getElementById("verbInput").value || currentVerb || "beantragen").trim();
+  const info = VERB_DB[clean.toLowerCase()] || buildDynamicVerb(clean);
+  insertAtSecond(data.verbs, {
+    id: Date.now(),
+    inf: clean,
+    prep: "",
+    ar: info.meaning
+  });
+  saveData();
+  renderVerbsTable();
+  showToast(`تمت إضافة "${clean}" في المكان الثاني بجدول الأفعال`);
+}
+
+/* TRANSLATOR */
+function detectSectionForText(text) {
+  const s = text.trim();
+  const words = s.split(/\s+/).filter(Boolean);
+  if (words.length >= 4 || /[.!?؟،؛]/.test(s)) {
+    return { sec: "sentences", label: "القسم المقترح تلقائياً: جدول الجمل (Sätze)" };
+  }
+  if (words.length <= 2 && /(en|n|ieren)$/i.test(s)) {
+    return { sec: "verbs", label: "القسم المقترح تلقائياً: جدول الأفعال (Verben)" };
+  }
+  return { sec: "words", label: "القسم المقترح تلقائياً: جدول الكلمات (Wörter)" };
+}
+
+async function translateText() {
+  const src = document.getElementById("transSource").value.trim();
+  if (!src) {
+    showToast("أدخل نصاً للترجمة أولاً");
+    return;
+  }
+  const dir = document.getElementById("transDir").value;
+  const det = detectSectionForText(src);
+  document.getElementById("detectedTypeBadge").textContent = det.label;
+  document.getElementById("manualTargetSection").value = det.sec;
+  document.getElementById("transTarget").value = "جاري الترجمة...";
+
+  try {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(src)}&langpair=${encodeURIComponent(dir)}`;
+    const res = await fetch(url);
+    const json = await res.json();
+    const out = json && json.responseData && json.responseData.translatedText ? json.responseData.translatedText : "";
+    if (out) {
+      document.getElementById("transTarget").value = out;
+      showToast("تمت الترجمة");
+    } else {
+      document.getElementById("transTarget").value = "";
+      showToast("تعذر جلب الترجمة تلقائياً، اكتبها يدوياً ثم احفظها");
+    }
+  } catch (e) {
+    document.getElementById("transTarget").value = "";
+    showToast("لا يوجد اتصال بالخدمة الآن، اكتب الترجمة يدوياً واحفظها");
+  }
+}
+
+function saveToSection(sec) {
+  const src = document.getElementById("transSource").value.trim();
+  const tgt = document.getElementById("transTarget").value.trim();
+  if (!src || !tgt) {
+    showToast("تأكد من وجود النص والترجمة");
+    return;
+  }
+  const dir = document.getElementById("transDir").value;
+  const de = dir.startsWith("ar") ? tgt : src;
+  const ar = dir.startsWith("ar") ? src : tgt;
+
+  if (sec === "sentences") {
+    insertAtSecond(data.sentences, { id: Date.now(), de, ar, ctx: "من المترجم" });
+    renderSentencesTable();
+    showToast("تم الحفظ في المكان الثاني في جدول الجمل");
+  } else if (sec === "verbs") {
+    insertAtSecond(data.verbs, { id: Date.now(), inf: de, prep: "", ar });
+    renderVerbsTable();
+    showToast("تم الحفظ في المكان الثاني في جدول الأفعال");
+  } else {
+    insertAtSecond(data.words, { id: Date.now(), de, plural: "", ar, ex: "" });
+    renderWordsTable();
+    showToast("تم الحفظ في المكان الثاني في جدول الكلمات");
+  }
+  saveData();
+}
+
+function saveTranslationSmart() {
+  const src = document.getElementById("transSource").value.trim();
+  const tgt = document.getElementById("transTarget").value.trim();
+  const dir = document.getElementById("transDir").value;
+  const de = dir.startsWith("ar") ? tgt : src;
+  const det = detectSectionForText(de);
+  saveToSection(det.sec);
+}
+
+function saveTranslationToChosenSection() {
+  saveToSection(document.getElementById("manualTargetSection").value);
+}
+
+function sendTranslationToConjugator() {
+  const src = document.getElementById("transSource").value.trim();
+  const tgt = document.getElementById("transTarget").value.trim();
+  const dir = document.getElementById("transDir").value;
+  const word = (dir.startsWith("ar") ? tgt : src).split(/\s+/)[0] || "beantragen";
+  openVerbInConjugator(word);
+}
+
+/* FULLSCREEN & ZOOM & NOTES & EXPORT */
+function toggleAppFullscreen() {
+  const target = document.querySelector(".app") || document.documentElement;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+    else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+    document.body.classList.add("expanded-view");
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    document.body.classList.remove("expanded-view");
+  }
+}
+
+function toggleWideMode() {
+  document.body.classList.toggle("expanded-view");
+}
+
+function zoomApp(delta) {
+  currentZoom = Math.min(1.4, Math.max(0.8, Number((currentZoom + delta).toFixed(2))));
+  document.querySelector(".app").style.zoom = currentZoom;
+}
+
+function resetZoom() {
+  currentZoom = 1;
+  document.querySelector(".app").style.zoom = 1;
+}
+
+document.addEventListener("fullscreenchange", () => {
+  const btn = document.getElementById("btnFullscreen");
+  if (!btn) return;
+  btn.textContent = document.fullscreenElement ? "تصغير من ملء الشاشة" : "تكبير البرنامج لملء الشاشة";
+});
+
+function saveNotes() {
+  data.notes = document.getElementById("notesArea").value;
+  saveData();
+  showToast("تم حفظ الملاحظات");
+}
+
+function speakText(text, lang = "de-DE") {
+  if (!text || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ahmad-b2-heft.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("تم تصدير النسخة الاحتياطية");
+}
+
+function importData(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const p = JSON.parse(e.target.result);
+      if (p) {
+        data = {
+          sentences: Array.isArray(p.sentences) ? p.sentences : data.sentences,
+          words: Array.isArray(p.words) ? p.words : data.words,
+          verbs: Array.isArray(p.verbs) ? p.verbs : data.verbs,
+          notes: p.notes || "",
+          theme: p.theme || data.theme
+        };
+        saveData();
+        applyTheme();
+        document.getElementById("notesArea").value = data.notes;
+        renderSentencesTable();
+        renderWordsTable();
+        renderVerbsTable();
+        showToast("تم استيراد البيانات بنجاح");
+      }
+    } catch (err) {
+      showToast("ملف JSON غير صالح");
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = "";
+}
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function js(str) {
+  return JSON.stringify(String(str || ""));
+}
+
+/* INIT */
+applyTheme();
+document.getElementById("notesArea").value = data.notes || "";
+renderSentencesTable();
+renderWordsTable();
+renderVerbsTable();
+renderVerbSuggestions("");
+conjugateVerb("beantragen");
+</script>
+<script>
+(function() {
+  try {
+    const iconSvg = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='#0b1220'/><rect x='18' y='18' width='156' height='156' rx='30' fill='#182540' stroke='#38bdf8' stroke-width='6'/><text x='96' y='110' font-family='Arial,sans-serif' font-size='64' font-weight='bold' fill='#38bdf8' text-anchor='middle'>B2</text><text x='96' y='148' font-family='Arial,sans-serif' font-size='24' font-weight='bold' fill='#22c55e' text-anchor='middle'>AHMAD</text></svg>`);
+    const manifest = {
+      name: "Ahmad Deutsch B2",
+      short_name: "Ahmad B2",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#0b1220",
+      theme_color: "#0b1220",
+      icons: [
+        { src: iconSvg, sizes: "192x192", type: "image/svg+xml" },
+        { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
